@@ -1,0 +1,68 @@
+[gd_scene format=4 uid="uid://mcd2bsgvwn6s"]
+
+[ext_resource type="Script" uid="uid://bsf0kct2dd0d5" path="res://Scene/Room/Room.cs" id="1_fmvqx"]
+[ext_resource type="Script" uid="uid://cvy0ntj54vi06" path="res://Resources/RoomLayout/RoomLayoutResource.cs" id="2_e3s1n"]
+[ext_resource type="Script" uid="uid://cahuqinka4qp" path="res://Resources/RoomLayout/DoorResource.cs" id="3_0gpr1"]
+[ext_resource type="Texture2D" uid="uid://ddgco4lmp5mqx" path="res://Assets/TilesSheet.png" id="3_mcln8"]
+
+[sub_resource type="Resource" id="Resource_vuec5"]
+script = ExtResource("3_0gpr1")
+metadata/_custom_type_script = "uid://cahuqinka4qp"
+
+[sub_resource type="Resource" id="Resource_mcln8"]
+script = ExtResource("2_e3s1n")
+SolidObjects = Array[Vector2i]([Vector2i(0, 0), Vector2i(0, 0), Vector2i(0, 0)])
+Doors = Array[ExtResource("3_0gpr1")]([SubResource("Resource_vuec5")])
+metadata/_custom_type_script = "uid://cvy0ntj54vi06"
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0gpr1"]
+resource_name = "solid"
+texture = ExtResource("3_mcln8")
+1:1/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+3:3/0 = 0
+3:2/0 = 0
+3:1/0 = 0
+2:1/0 = 0
+1:2/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+2:2/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mcln8"]
+resource_name = "breakble"
+texture = ExtResource("3_mcln8")
+0:12/0 = 0
+0:13/0 = 0
+0:14/0 = 0
+0:15/0 = 0
+1:15/0 = 0
+1:14/0 = 0
+2:14/0 = 0
+3:14/0 = 0
+3:13/0 = 0
+3:12/0 = 0
+2:12/0 = 0
+1:13/0 = 0
+3:15/0 = 0
+2:15/0 = 0
+2:13/0 = 0
+1:12/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_2rvrg"]
+sources/0 = SubResource("TileSetAtlasSource_0gpr1")
+sources/1 = SubResource("TileSetAtlasSource_mcln8")
+
+[node name="Room" type="Node2D" unique_id=248510893]
+script = ExtResource("1_fmvqx")
+RoomLayouts = Array[ExtResource("2_e3s1n")]([SubResource("Resource_mcln8")])
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=254063051]
+tile_map_data = PackedByteArray("AAABAAgAAAACAAMAAAAMAAEAAAADAAIAAAAAAAAAAAABAAEAAAAAAAEAAAABAAIAAAAAAAIAAAABAAIAAAAAAAMAAAABAAIAAAAAAAUAAAABAAIAAAAAAAYAAAABAAIAAAAAAAcAAAABAAIAAAAAAAgAAAABAAMAAAABAAAAAAACAAEAAAACAAAAAAACAAEAAAACAAgAAAACAAMAAAADAAAAAAACAAEAAAADAAgAAAACAAMAAAAEAAAAAAACAAEAAAAEAAgAAAACAAMAAAAFAAAAAAACAAEAAAAFAAgAAAACAAMAAAAHAAAAAAACAAEAAAAHAAgAAAACAAMAAAAIAAAAAAACAAEAAAAIAAgAAAACAAMAAAAJAAAAAAACAAEAAAAJAAgAAAACAAMAAAAKAAAAAAACAAEAAAAKAAgAAAACAAMAAAALAAAAAAACAAEAAAALAAgAAAACAAMAAAAMAAAAAAADAAEAAAAMAAIAAAADAAIAAAAMAAMAAAADAAIAAAAMAAUAAAADAAIAAAAMAAYAAAADAAIAAAAMAAcAAAADAAIAAAAMAAgAAAADAAMAAAALAAcAAQAAAA8AAAAKAAcAAQAAAA8AAAAKAAYAAQAAAA8AAAALAAYAAQAAAA8AAAADAAIAAQAAAA8AAAADAAMAAQAAAA8AAAAEAAMAAQAAAA8AAAAEAAIAAQAAAA8AAAACAAYAAQAAAA8AAAADAAYAAQAAAA8AAAAJAAMAAQAAAA8AAAAIAAMAAQAAAA8AAAA=")
+tile_set = SubResource("TileSet_2rvrg")
